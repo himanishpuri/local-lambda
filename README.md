@@ -110,7 +110,7 @@ sequenceDiagram
 
 ```bash
 cd server
-python main.py
+uv run main.py
 ```
 
 ### Invoke Function
@@ -210,7 +210,7 @@ def reap_idle():
 ## Requirements
 
 ```bash
-pip install -r server/requirements.txt   # fastapi uvicorn aiofiles requests pytest
+uv sync --project server   # deps pinned in server/pyproject.toml + server/uv.lock
 docker
 ```
 

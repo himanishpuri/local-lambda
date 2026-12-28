@@ -1,8 +1,9 @@
 """Pool logic tests — no Docker required.
 
 `create_env` is monkeypatched to hand back fake Environments so we exercise the
-acquire/release/reap logic in isolation. Run: pytest test_pool.py -v
+acquire/release/reap logic in isolation. Run: uv run pytest test_pool.py -v
 """
+
 import threading
 import time
 import itertools
@@ -71,7 +72,7 @@ def test_dead_container_pruned_on_reacquire(monkeypatch):
     pool = Pool()
 
     e1 = pool.acquire("hello")
-    e1.dead = True          # simulate a timed-out container the runtime API killed
+    e1.dead = True  # simulate a timed-out container the runtime API killed
     pool.release(e1)
     e2 = pool.acquire("hello")
 
@@ -86,8 +87,8 @@ def test_reap_evicts_idle_not_busy(monkeypatch):
 
     idle = pool.acquire("hello")
     busy = pool.acquire("hello")
-    pool.release(idle)                 # idle is free; busy stays checked out
-    time.sleep(0.1)                    # both exceed IDLE_TIMEOUT in wall time
+    pool.release(idle)  # idle is free; busy stays checked out
+    time.sleep(0.1)  # both exceed IDLE_TIMEOUT in wall time
 
     pool.reap_idle()
 

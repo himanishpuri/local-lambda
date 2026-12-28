@@ -13,13 +13,13 @@ A from-scratch reimplementation of AWS Lambda's runtime behavior on local Docker
 cd runtime && docker build -t local-lambda-runtime .
 
 # 2. Start server (from server/, so `from scheduler import ...` and `from runtime_api import ...` resolve)
-cd server && pip install -r requirements.txt && python main.py
+cd server && uv run main.py   # uv syncs server/pyproject.toml + uv.lock on first run
 
 # 3. Invoke
 curl -X POST http://localhost:9000/invoke/hello -H "Content-Type: application/json" -d '{"name":"World"}'
 ```
 
-No tests, linter, or build system. Verify by invoking and reading logs.
+Pool tests: `cd server && uv run pytest test_pool.py -v` (no Docker). Otherwise verify by invoking and reading logs.
 
 Add a function: `functions/<name>/handler.py` with `def handler(event): ...` + `functions/<name>/event.json` (default payload when POST body is empty/invalid JSON).
 
